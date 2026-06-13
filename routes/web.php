@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 use App\Models\Product;
+use App\Models\Order;
 
 Route::get('/', function () {
     return view('home');
@@ -17,8 +19,28 @@ Route::get('/urunler/{product}', function (Product $product) {
     return view('front.product-detail', compact('product'));
 })->name('front.products.show');
 
+Route::get('/sepet', [CartController::class, 'index'])->name('cart.index');
+Route::get('/sepet/ekle/{product}', [CartController::class, 'add'])->name('cart.add');
+Route::get('/sepet/sil/{id}', [CartController::class, 'remove'])->name('cart.remove');
+Route::get('/sepet/artir/{id}', [CartController::class, 'increase'])->name('cart.increase');
+Route::get('/sepet/azalt/{id}', [CartController::class, 'decrease'])->name('cart.decrease');
+Route::get('/siparis', [CartController::class, 'checkout'])->name('cart.checkout');
+Route::post('/siparis', [CartController::class, 'order'])->name('cart.order');
+Route::get('/siparislerim', function () {
+    $orders = Order::latest()->get();
+    return view('front.orders', compact('orders'));
+})->name('front.orders');
+
 Route::get('/admin', function () {
-    return view('admin.dashboard');
+    $productCount = Product::count();
+    $orderCount = Order::count();
+
+    return view('admin.dashboard', compact('productCount', 'orderCount'));
 })->name('admin.dashboard');
+
+Route::get('/admin/orders', function () {
+    $orders = Order::latest()->get();
+    return view('admin.orders', compact('orders'));
+})->name('admin.orders');
 
 Route::resource('products', ProductController::class);

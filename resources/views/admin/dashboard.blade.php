@@ -21,20 +21,20 @@
             </div>
 
             <div class="dashboard-cards">
-                <div class="stat-card">
-                    <h3>Toplam Ürün</h3>
-                    <p>CRUD</p>
-                </div>
+              <div class="stat-card">
+    <h3>Toplam Ürün</h3>
+    <p>{{ $productCount }}</p>
+</div>
 
-                <div class="stat-card">
-                    <h3>Ürün İşlemleri</h3>
-                    <p>Aktif</p>
-                </div>
+<div class="stat-card">
+    <h3>Toplam Sipariş</h3>
+    <p>{{ $orderCount }}</p>
+</div>
 
-                <div class="stat-card">
-                    <h3>Proje Durumu</h3>
-                    <p>Hazır</p>
-                </div>
+<div class="stat-card">
+    <h3>CRUD İşlemleri</h3>
+    <p>Aktif</p>
+</div>
             </div>
 
             <div class="card">
