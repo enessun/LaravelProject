@@ -3,39 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <title>Yeni Ürün Ekle</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
-    <h1>Yeni Ürün Ekle</h1>
-
-    @if ($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+    <div class="admin-layout">
+        <div class="sidebar">
+            <h2>Admin Panel</h2>
+            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('products.index') }}">Ürün Yönetimi</a>
+            <a href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
+            <a href="{{ route('home') }}">Site Ana Sayfa</a>
         </div>
-    @endif
 
-    <form action="{{ route('products.store') }}" method="POST">
-        @csrf
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Yeni Ürün Ekle</h1>
+            </div>
 
-        <label>Ürün Adı:</label><br>
-        <input type="text" name="name"><br><br>
+            <div class="card">
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-        <label>Açıklama:</label><br>
-        <textarea name="description"></textarea><br><br>
+                <form action="{{ route('products.store') }}" method="POST">
+                    @csrf
 
-        <label>Fiyat:</label><br>
-        <input type="number" step="0.01" name="price"><br><br>
+                    <div class="form-group">
+                        <label>Ürün Adı:</label>
+                        <input type="text" name="name">
+                    </div>
 
-        <label>Stok:</label><br>
-        <input type="number" name="stock"><br><br>
+                    <div class="form-group">
+                        <label>Açıklama:</label>
+                        <textarea name="description" rows="4"></textarea>
+                    </div>
 
-        <button type="submit">Kaydet</button>
-    </form>
+                    <div class="form-group">
+                        <label>Fiyat:</label>
+                        <input type="number" step="0.01" name="price">
+                    </div>
 
-    <br>
-    <a href="{{ route('products.index') }}">Ürün Listesine Dön</a>
+                    <div class="form-group">
+                        <label>Stok:</label>
+                        <input type="number" name="stock">
+                    </div>
+
+                    <button class="btn btn-success" type="submit">Kaydet</button>
+                    <a class="btn btn-secondary" href="{{ route('products.index') }}">Geri Dön</a>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

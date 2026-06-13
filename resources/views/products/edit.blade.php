@@ -3,40 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <title>Ürün Düzenle</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
-    <h1>Ürün Düzenle</h1>
-
-    @if ($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+    <div class="admin-layout">
+        <div class="sidebar">
+            <h2>Admin Panel</h2>
+            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('products.index') }}">Ürün Yönetimi</a>
+            <a href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
+            <a href="{{ route('home') }}">Site Ana Sayfa</a>
         </div>
-    @endif
 
-    <form action="{{ route('products.update', $product->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Ürün Düzenle</h1>
+            </div>
 
-        <label>Ürün Adı:</label><br>
-        <input type="text" name="name" value="{{ $product->name }}"><br><br>
+            <div class="card">
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-        <label>Açıklama:</label><br>
-        <textarea name="description">{{ $product->description }}</textarea><br><br>
+                <form action="{{ route('products.update', $product->id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-        <label>Fiyat:</label><br>
-        <input type="number" step="0.01" name="price" value="{{ $product->price }}"><br><br>
+                    <div class="form-group">
+                        <label>Ürün Adı:</label>
+                        <input type="text" name="name" value="{{ $product->name }}">
+                    </div>
 
-        <label>Stok:</label><br>
-        <input type="number" name="stock" value="{{ $product->stock }}"><br><br>
+                    <div class="form-group">
+                        <label>Açıklama:</label>
+                        <textarea name="description" rows="4">{{ $product->description }}</textarea>
+                    </div>
 
-        <button type="submit">Güncelle</button>
-    </form>
+                    <div class="form-group">
+                        <label>Fiyat:</label>
+                        <input type="number" step="0.01" name="price" value="{{ $product->price }}">
+                    </div>
 
-    <br>
-    <a href="{{ route('products.index') }}">Ürün Listesine Dön</a>
+                    <div class="form-group">
+                        <label>Stok:</label>
+                        <input type="number" name="stock" value="{{ $product->stock }}">
+                    </div>
+
+                    <button class="btn btn-warning" type="submit">Güncelle</button>
+                    <a class="btn btn-secondary" href="{{ route('products.index') }}">Geri Dön</a>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

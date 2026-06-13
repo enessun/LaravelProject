@@ -2,48 +2,65 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Ürün Listesi</title>
+    <title>Ürün Yönetimi</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
-    <h1>Ürün Listesi</h1>
+    <div class="admin-layout">
+        <div class="sidebar">
+            <h2>Admin Panel</h2>
+            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('products.index') }}">Ürün Yönetimi</a>
+            <a href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
+            <a href="{{ route('home') }}">Site Ana Sayfa</a>
+        </div>
 
-    @if(session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Ürün Yönetimi</h1>
+            </div>
 
-    <a href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
+            <div class="card">
+                @if(session('success'))
+                    <div class="alert-success">{{ session('success') }}</div>
+                @endif
 
-    <br><br>
+                <a class="btn btn-success" href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>ID</th>
-            <th>Ad</th>
-            <th>Açıklama</th>
-            <th>Fiyat</th>
-            <th>Stok</th>
-            <th>İşlemler</th>
-        </tr>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ad</th>
+                        <th>Açıklama</th>
+                        <th>Fiyat</th>
+                        <th>Stok</th>
+                        <th>İşlemler</th>
+                    </tr>
 
-        @foreach($products as $product)
-            <tr>
-                <td>{{ $product->id }}</td>
-                <td>{{ $product->name }}</td>
-                <td>{{ $product->description }}</td>
-                <td>{{ $product->price }}</td>
-                <td>{{ $product->stock }}</td>
-                <td>
-                    <a href="{{ route('products.show', $product->id) }}">Göster</a>
-                    <a href="{{ route('products.edit', $product->id) }}">Düzenle</a>
+                    @foreach($products as $product)
+                        <tr>
+                            <td>{{ $product->id }}</td>
+                            <td>{{ $product->name }}</td>
+                            <td>{{ $product->description }}</td>
+                            <td>{{ $product->price }} TL</td>
+                            <td>{{ $product->stock }}</td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-secondary" href="{{ route('products.show', $product->id) }}">Göster</a>
+                                    <a class="btn btn-warning" href="{{ route('products.edit', $product->id) }}">Düzenle</a>
 
-                    <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Sil</button>
-                    </form>
-                </td>
-            </tr>
-        @endforeach
-    </table>
+                                    <form action="{{ route('products.destroy', $product->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-danger" type="submit">Sil</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
