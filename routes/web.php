@@ -3,12 +3,21 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\AuthController;
 use App\Models\Product;
 use App\Models\Order;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/urunler', function () {
     $products = Product::all();
@@ -31,16 +40,18 @@ Route::get('/siparislerim', function () {
     return view('front.orders', compact('orders'));
 })->name('front.orders');
 
-Route::get('/admin', function () {
-    $productCount = Product::count();
-    $orderCount = Order::count();
+Route::middleware('auth')->group(function () {
+    Route::get('/admin', function () {
+        $productCount = Product::count();
+        $orderCount = Order::count();
 
-    return view('admin.dashboard', compact('productCount', 'orderCount'));
-})->name('admin.dashboard');
+        return view('admin.dashboard', compact('productCount', 'orderCount'));
+    })->name('admin.dashboard');
 
-Route::get('/admin/orders', function () {
-    $orders = Order::latest()->get();
-    return view('admin.orders', compact('orders'));
-})->name('admin.orders');
+    Route::get('/admin/orders', function () {
+        $orders = Order::latest()->get();
+        return view('admin.orders', compact('orders'));
+    })->name('admin.orders');
 
-Route::resource('products', ProductController::class);
+    Route::resource('products', ProductController::class);
+});

@@ -13,6 +13,10 @@
             <a href="{{ route('products.index') }}">Ürün Yönetimi</a>
             <a href="{{ route('products.create') }}">Yeni Ürün Ekle</a>
             <a href="{{ route('home') }}">Site Ana Sayfa</a>
+            <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button class="btn btn-danger" type="submit">Çıkış Yap</button>
+            </form>
         </div>
 
         <div class="main-content">
