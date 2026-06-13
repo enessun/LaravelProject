@@ -10,7 +10,7 @@
         <div class="sidebar">
             <h2>Laravel Project</h2>
             <a href="{{ route('home') }}">Ana Sayfa</a>
-            <a href="{{ route('products.index') }}">Ürünler</a>
+            <a href="{{ route('front.products.index') }}">Ürünler</a>
             <a href="{{ route('admin.dashboard') }}">Admin Panel</a>
         </div>
 
@@ -26,7 +26,7 @@
 
                 <br>
 
-                <a class="btn btn-primary" href="{{ route('products.index') }}">Ürünleri Görüntüle</a>
+                <a class="btn btn-primary" href="{{ route('front.products.index') }}">Ürünleri Görüntüle</a>
                 <a class="btn btn-success" href="{{ route('admin.dashboard') }}">Admin Panele Git</a>
             </div>
 
